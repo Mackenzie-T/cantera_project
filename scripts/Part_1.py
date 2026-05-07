@@ -89,3 +89,57 @@ plt.show()
 
 
 # =========== Task 4 ===========
+
+phi_range = np.linspace(0.5, 2.0, 100)
+T_range = np.linspace(300, 800, 100)
+
+T_u_map = cttools.equilibrium_map(phi_range, T_range, "T_u")
+T_u_max = np.max(T_u_map)
+T_u_max_idx = np.unravel_index(np.argmax(T_u_map), T_u_map.shape)
+T_u_max_conds = (
+    ((2.0 - 0.5) / 100) * (T_u_max_idx[1] + 1) + 0.5,
+    ((800 - 300) / 100) * (T_u_max_idx[0] + 1) + 300,
+)
+print(
+    f"{'T_ad max for T_u sweep':<25}"
+    + f"= {T_u_max:.2f}K     @ T_u = {T_u_max_conds[1]:.2f}K, ϕ = {T_u_max_conds[0]:.2f}"
+)
+
+p_map = cttools.equilibrium_map(phi_range, p_range_Pa, "p")
+p_max = np.max(p_map)
+p_max_idx = np.unravel_index(np.argmax(p_map), p_map.shape)
+p_max_conds = (
+    ((2.0 - 0.5) / 100) * (p_max_idx[1] + 1) + 0.5,
+    ((20 - 1) / 100) * (p_max_idx[0] + 1) + 1,
+)
+print(
+    f"{'T_ad max for p sweep':<25}"
+    + f"= {p_max:.2f}K     @ p = {p_max_conds[1]:.2f}atm, ϕ = {p_max_conds[0]:.2f}"
+)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
+fig.suptitle(r"Contour plots of $T_{ad}$ [K] for Sweeps over $\phi$, $T_u$, $p$")
+ax1.set_title(r"Sweep over $\phi$ and $T_u$")
+T_plot = ax1.contourf(phi_range, T_range, T_u_map, levels=100, cmap="plasma")
+Isotherm = ax1.contour(
+    phi_range,
+    T_range,
+    T_u_map,
+    levels=[1800],
+    colors="white",
+    linewidths=1.5,
+    linestyles="--",
+)
+ax1.set_xlabel(r"Equivalence Ratio $\phi$")
+ax1.set_ylabel(r"Unburned Temperature $T_u$ [K]")
+ax1.clabel(Isotherm, fmt="%d K")
+fig.colorbar(T_plot)
+
+ax2.set_title(r"Sweep over $\phi$ and $p$")
+p_plot = ax2.contourf(phi_range, p_range_atm, p_map, levels=100, cmap="plasma")
+ax2.set_xlabel(r"Equivalence Ratio $\phi$")
+ax2.set_ylabel("Pressure [atm]")
+fig.colorbar(p_plot)
+
+fig.savefig(FIGURES_DIR / "equilibrium Contours.png", bbox_inches="tight")
+plt.show()
