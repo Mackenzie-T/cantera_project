@@ -1,0 +1,88 @@
+import ct_utils.general as cttools
+import numpy as np
+import matplotlib.pyplot as plt
+from ct_utils.styles import apply_style
+from pathlib import Path
+
+FIGURES_DIR = Path(__file__).resolve().parents[1] / "figures"
+apply_style()
+
+# =========== Task 1 ===========
+phi_range = np.linspace(0.3, 3.0, 100)
+
+T_ad = cttools.equilibrium_sweep_phi(phi_range)
+
+
+fig, ax = plt.subplots()
+ax.plot(phi_range, T_ad, label="Equilibrum Temperature")
+ax.axvline(1.0, linestyle="--", color="k", label=r"$\phi = 1$")
+ax.set_title(r"Sweep of Equivalence Ratio $\phi$")
+ax.set_xlabel(r"Equivalence Ratio $\phi$")
+ax.set_ylabel("Adiabatic flame temperature [K]")
+ax.legend()
+fig.tight_layout()
+fig.savefig(FIGURES_DIR / "equilibrium_sweep.png", bbox_inches="tight")
+plt.show()
+
+# =========== Task 2 ===========
+
+T_u_range = np.linspace(300, 800, 100)
+phis = [0.7, 1.0, 1.3]
+DT_ad = []
+dT_ad_dT_u = []
+fig, ax = plt.subplots()
+print(f"{'ϕ':<8} {'dT_ad_dT_u':<15} {'ΔT_ad from T_u = 300 → 600 [K]'}")
+
+for i, phi in enumerate(phis):
+    T_ad = cttools.equilibrium_sweep_Tu(T_u_range, phi=phi)
+    dT_ad_dT_u.append(np.gradient(T_ad, T_u_range))
+
+    T_ad_300 = cttools.equilibrium_temperature(phi, T_u=300)
+    T_ad_600 = cttools.equilibrium_temperature(phi, T_u=600)
+    DT_ad.append(T_ad_600 - T_ad_300)
+
+    print(f"{phi:<8} {np.mean(dT_ad_dT_u[i]):<15.2f} {DT_ad[i]:.2f}")
+
+    ax.plot(T_u_range, T_ad, label=rf"$\phi$ = {phi}")
+    ax.set_title(r"Sweep of Unburned Temperature $T_u$ [K]")
+    ax.set_xlabel(r"Unburned Temperature $T_u$ [K]")
+    ax.set_ylabel("Adiabatic flame temperature [K]")
+    ax.legend()
+    fig.tight_layout()
+
+
+fig.savefig(FIGURES_DIR / "temperature_sweep.png", bbox_inches="tight")
+plt.show()
+
+# =========== Task 3 ===========
+atm = 101325.0
+p_range = atm * np.linspace(1, 20, 100)
+
+
+states = cttools.equilibrium_state_sweep_p(p_range)
+T_ad = states.T
+
+X_OH = np.array([s("OH").X for s in states])
+X_H = np.array([s("H").X for s in states])
+X_O = np.array([s("O").X for s in states])
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
+fig.suptitle(r"Equilibrium Results for Pressure Sweep $p \in [1, 20] [atm]$")
+ax1.set_title(r"Adiabatic Flame Temperature as a function of pressure $T_{ad}(p)$")
+ax1.plot(p_range, T_ad)
+ax1.set_xlabel(r"p [atm]")
+ax1.set_ylabel("Adiabatic flame temperature [K]")
+
+ax2.set_title(r"Species Mole Fraction as a Function of Pressure $X_{i}(p)$")
+ax2.plot(p_range, X_OH, label=r"$X_{OH}$")
+ax2.plot(p_range, X_H, label=r"$X_{H}$")
+ax2.plot(p_range, X_O, label=r"$X_{O}$")
+
+ax2.set_xlabel("Pressure [Pa]")
+ax2.set_ylabel("Mole fraction")
+ax2.legend()
+fig.tight_layout()
+
+
+fig.savefig(FIGURES_DIR / "pressure_sweep.png", bbox_inches="tight")
+plt.show()
