@@ -56,10 +56,10 @@ plt.show()
 
 # =========== Task 3 ===========
 atm = 101325.0
-p_range = atm * np.linspace(1, 20, 100)
+p_range_atm = np.linspace(1, 20, 100)
+p_range_Pa = atm * p_range_atm
 
-
-states = cttools.equilibrium_state_sweep_p(p_range)
+states = cttools.equilibrium_state_sweep_p(p_range_Pa)
 T_ad = states.T
 
 X_OH = np.array([s("OH").X for s in states])
@@ -69,16 +69,16 @@ X_O = np.array([s("O").X for s in states])
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
 fig.suptitle(r"Equilibrium Results for Pressure Sweep $p \in [1, 20] [atm]$")
 ax1.set_title(r"Adiabatic Flame Temperature as a function of pressure $T_{ad}(p)$")
-ax1.plot(p_range, T_ad)
-ax1.set_xlabel(r"p [atm]")
+ax1.plot(p_range_atm, T_ad)
+ax1.set_xlabel("Pressure [atm]")
 ax1.set_ylabel("Adiabatic flame temperature [K]")
 
 ax2.set_title(r"Species Mole Fraction as a Function of Pressure $X_{i}(p)$")
-ax2.plot(p_range, X_OH, label=r"$X_{OH}$")
-ax2.plot(p_range, X_H, label=r"$X_{H}$")
-ax2.plot(p_range, X_O, label=r"$X_{O}$")
+ax2.plot(p_range_atm, X_OH, label=r"$X_{OH}$")
+ax2.plot(p_range_atm, X_H, label=r"$X_{H}$")
+ax2.plot(p_range_atm, X_O, label=r"$X_{O}$")
 
-ax2.set_xlabel("Pressure [Pa]")
+ax2.set_xlabel("Pressure [atm]")
 ax2.set_ylabel("Mole fraction")
 ax2.legend()
 fig.tight_layout()
@@ -86,3 +86,6 @@ fig.tight_layout()
 
 fig.savefig(FIGURES_DIR / "pressure_sweep.png", bbox_inches="tight")
 plt.show()
+
+
+# =========== Task 4 ===========
