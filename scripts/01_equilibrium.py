@@ -21,7 +21,7 @@ ax.set_xlabel(r"Equivalence Ratio $\phi$")
 ax.set_ylabel("Adiabatic flame temperature [K]")
 ax.legend()
 fig.tight_layout()
-fig.savefig(FIGURES_DIR / "equilibrium_sweep.png", bbox_inches="tight")
+fig.savefig(FIGURES_DIR / "00001_cantera_equilibrium_sweep.png", bbox_inches="tight")
 plt.show()
 
 # =========== Task 2 ===========
@@ -51,7 +51,7 @@ for i, phi in enumerate(phis):
     fig.tight_layout()
 
 
-fig.savefig(FIGURES_DIR / "temperature_sweep.png", bbox_inches="tight")
+fig.savefig(FIGURES_DIR / "00002_cantera_temperature_sweep.png", bbox_inches="tight")
 plt.show()
 
 # =========== Task 3 ===========
@@ -84,7 +84,7 @@ ax2.legend()
 fig.tight_layout()
 
 
-fig.savefig(FIGURES_DIR / "pressure_sweep.png", bbox_inches="tight")
+fig.savefig(FIGURES_DIR / "00003_cantera_pressure_sweep.png", bbox_inches="tight")
 plt.show()
 
 
@@ -141,5 +141,5 @@ ax2.set_xlabel(r"Equivalence Ratio $\phi$")
 ax2.set_ylabel("Pressure [atm]")
 fig.colorbar(p_plot)
 
-fig.savefig(FIGURES_DIR / "equilibrium Contours.png", bbox_inches="tight")
+fig.savefig(FIGURES_DIR / "00004_cantera_equilibrium_contours.png", bbox_inches="tight")
 plt.show()

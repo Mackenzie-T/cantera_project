@@ -27,4 +27,7 @@ ax.set_ylabel("Temperature  $T$  [K]")
 ax.legend(fontsize=8)
 ax.set_xlim(0, 1)
 fig.tight_layout()
-fig.savefig(FIGURES_DIR / "T(Z)_with_strain_rate_variation.png", bbox_inches="tight")
+fig.savefig(
+    FIGURES_DIR / "00005_cantera_T(Z)_with_strain_rate_variation.png",
+    bbox_inches="tight",
+)
